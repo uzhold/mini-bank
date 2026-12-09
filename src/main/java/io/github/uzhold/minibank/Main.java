@@ -25,6 +25,8 @@ public class Main {
                     case "2" -> deposit();
                     case "3" -> withdraw();
                     case "4" -> showAll();
+                    case "5" -> searchByName();
+                    case "6" -> printReport();
                     case "0" -> running = false;
                     default -> System.out.println("Noto'g'ri tanlov");
                 }
@@ -35,6 +37,36 @@ public class Main {
         System.out.println("Xayr!");
     }
 
+    private static void printReport() {
+        BigDecimal total = BigDecimal.ZERO;
+        StringBuilder sb = new StringBuilder();
+        sb.append("===== BANK HISOBOTI =====").append("\n");
+        for(int i =0;i<accountCount;i++){
+            sb.append(i + 1).append(". ").append(accounts[i].toString()).append("\n");
+            total = total.add(accounts[i].getBalance());
+        }
+        sb.append("-------------------------").append("\n");
+
+        sb.append("Hisoblar soni: ").append(accountCount).append("\n");
+        sb.append("Jami balans: ").append(total);
+        System.out.println(sb);
+    }
+
+    private static void searchByName() {
+        System.out.print("Ism: ");
+        String query = sc.nextLine();
+        boolean found = false;
+        for(int i=0; i<accountCount; i++){
+            if(accounts[i].getOwner().getFullName().toLowerCase().contains((query).toLowerCase())){
+                System.out.println(accounts[i]);
+                found = true;
+            }
+        }
+        if(!found){
+            System.out.println("Hech narsa topilmadi");
+        }
+    }
+
     private static void printMenu() {
         System.out.println("""
 
@@ -43,6 +75,7 @@ public class Main {
                 2. Pul qo'yish
                 3. Pul yechish
                 4. Hamma hisoblar
+                5. Mijoz bo'yicha qidirish
                 0. Chiqish""");
         System.out.print("Tanlov: ");
     }
