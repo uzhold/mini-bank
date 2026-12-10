@@ -1,12 +1,25 @@
 package io.github.uzhold.minibank.model;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public abstract class Account {
     private final String number;
     private final Customer owner;
     private BigDecimal balance;
 
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Account account = (Account) o;
+        return Objects.equals(number, account.number);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(number);
+    }
 
     protected Account(String number, Customer owner) {
         if (number == null || number.isBlank()) {

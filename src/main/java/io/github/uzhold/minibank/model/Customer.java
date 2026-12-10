@@ -1,6 +1,7 @@
 package io.github.uzhold.minibank.model;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 public class Customer {
     private static long counter =0;
@@ -56,6 +57,18 @@ public class Customer {
 
     public String getPassportId() {
         return passportId;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Customer customer = (Customer) o;
+        return customerId == customer.customerId;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(customerId);
     }
 
     public void setPassportId(String passportId) {
