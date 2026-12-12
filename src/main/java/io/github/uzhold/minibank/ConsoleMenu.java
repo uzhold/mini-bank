@@ -1,5 +1,7 @@
 package io.github.uzhold.minibank;
 
+import io.github.uzhold.minibank.exception.AccountNotFoundException;
+import io.github.uzhold.minibank.exception.InsufficientFundsException;
 import io.github.uzhold.minibank.model.Account;
 import io.github.uzhold.minibank.model.Customer;
 import io.github.uzhold.minibank.service.Bank;
@@ -35,7 +37,13 @@ public class ConsoleMenu {
                     case "0" -> running = false;
                     default -> System.out.println("Noto'g'ri tanlov");
                 }
-            } catch (IllegalArgumentException | IllegalStateException | DateTimeParseException e) {
+            }catch (InsufficientFundsException e) {
+                System.out.println("❌ Mablag' yetarli emas. Mavjud: " + e.getAvailable()
+                        + ", so'ralgan: " + e.getRequested());
+            } catch (AccountNotFoundException e) {
+                System.out.println("❌ Bunday hisob yo'q: " + e.getNumber());
+            }
+            catch (IllegalArgumentException | IllegalStateException | DateTimeParseException e) {
                 System.out.println("Xato: " + e.getMessage());
             }
         }

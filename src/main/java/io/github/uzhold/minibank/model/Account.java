@@ -1,5 +1,7 @@
 package io.github.uzhold.minibank.model;
 
+import io.github.uzhold.minibank.exception.InsufficientFundsException;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -61,7 +63,7 @@ public abstract class Account {
             throw new IllegalArgumentException("amount must be positive");
         }
         if(amount.compareTo(availableFunds()) > 0){
-            throw new IllegalArgumentException("Insufficient funds");
+            throw new InsufficientFundsException(availableFunds(), amount);
         }
         balance = balance.subtract(amount);
     }

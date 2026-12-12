@@ -1,5 +1,6 @@
 package io.github.uzhold.minibank.storage;
 
+import io.github.uzhold.minibank.exception.AccountNotFoundException;
 import io.github.uzhold.minibank.model.Account;
 
 import java.util.Arrays;
@@ -26,7 +27,7 @@ public class InMemoryAccountStorage implements AccountStorage {
                 return accounts[i];
             }
         }
-        throw new IllegalArgumentException("Hisob topilmadi: " + number);
+        throw new AccountNotFoundException(number);
     }
 
     @Override
